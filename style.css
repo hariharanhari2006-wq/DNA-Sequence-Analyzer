@@ -1,0 +1,601 @@
+/* =====================================================
+   BIOSEQ ANALYZER - MAIN STYLESHEET
+   ===================================================== */
+
+/* ---------- RESET ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+header {
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 17px;
+    opacity: 0.95;
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+   ===================================================== */
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nav-button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #e5e7eb;
+    color: #1f2937;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.nav-button:hover {
+    background: #d1d5db;
+    transform: translateY(-1px);
+}
+
+.nav-button.active {
+    background: #2563eb;
+    color: white;
+}
+
+
+/* =====================================================
+   SECTIONS
+   ===================================================== */
+
+.app-section {
+    display: none;
+}
+
+#analyzerSection {
+    display: block;
+}
+
+
+/* =====================================================
+   ANALYZER CARDS
+   ===================================================== */
+
+.analyzer,
+.results {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.analyzer h2,
+.results h2 {
+    color: #0f766e;
+    margin-bottom: 15px;
+}
+
+.analyzer h3,
+.results h3 {
+    color: #2563eb;
+    margin: 15px 0;
+}
+
+.analyzer p {
+    margin-bottom: 15px;
+    color: #4b5563;
+}
+
+
+/* =====================================================
+   LABELS
+   ===================================================== */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #374151;
+}
+
+
+/* =====================================================
+   INPUTS
+   ===================================================== */
+
+input[type="text"],
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: 0.2s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: white;
+}
+
+input[type="file"] {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+    font-family: "Courier New", monospace;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    margin-top: 15px;
+    margin-right: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   FASTA INFORMATION
+   ===================================================== */
+
+#fastaInfo {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   RESULTS
+   ===================================================== */
+
+#result,
+#alignmentResult,
+#localAlignmentResult,
+#searchResult,
+#pdbResult,
+#pdbInfo {
+    margin-top: 15px;
+}
+
+#result p,
+#alignmentResult p,
+#localAlignmentResult p,
+#searchResult p,
+#pdbResult p,
+#pdbInfo p {
+    margin: 8px 0;
+}
+
+
+/* =====================================================
+   RESULT HEADINGS
+   ===================================================== */
+
+.results h3 {
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px;
+}
+
+
+/* =====================================================
+   HORIZONTAL RULE
+   ===================================================== */
+
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 20px 0;
+}
+
+
+/* =====================================================
+   DNA / RNA / PROTEIN SEQUENCES
+   ===================================================== */
+
+pre {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: "Courier New", monospace;
+    line-height: 1.6;
+}
+
+#result pre,
+#pdbResult pre {
+    margin-top: 10px;
+}
+
+
+/* =====================================================
+   ALIGNMENT DISPLAY
+   ===================================================== */
+
+.alignment {
+    background: #111827;
+    color: #f9fafb;
+    font-size: 15px;
+    letter-spacing: 1px;
+    overflow-x: auto;
+    white-space: pre;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+
+/* =====================================================
+   NUCLEOTIDE COMPOSITION CHART
+   ===================================================== */
+
+.chart-container {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.chart-container h3 {
+    margin-bottom: 20px;
+    color: #0f766e;
+}
+
+.bar {
+    display: grid;
+    grid-template-columns: 30px 1fr 65px;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.bar > span:first-child {
+    font-weight: bold;
+    text-align: center;
+}
+
+.bar-fill {
+    height: 24px;
+    width: 0%;
+    border-radius: 5px;
+    transition: width 0.7s ease;
+}
+
+#barA {
+    background: #ef4444;
+}
+
+#barT {
+    background: #3b82f6;
+}
+
+#barG {
+    background: #22c55e;
+}
+
+#barC {
+    background: #f59e0b;
+}
+
+.bar span:last-child {
+    font-weight: bold;
+    text-align: right;
+}
+
+
+/* =====================================================
+   SEARCH / BLAST RESULT
+   ===================================================== */
+
+.blast-result {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.blast-result h3 {
+    color: #1d4ed8;
+}
+
+.blast-result .note {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 10px;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #dc2626;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #f59e0b;
+}
+
+
+/* =====================================================
+   PDB ANALYZER
+   ===================================================== */
+
+#pdbSection input[type="text"] {
+    max-width: 300px;
+    text-transform: uppercase;
+}
+
+#pdbDownloadStatus {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   CHAIN SELECTION
+   ===================================================== */
+
+#chainSelection {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+#chainSelect {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+
+/* =====================================================
+   AMINO ACID COMPOSITION
+   ===================================================== */
+
+#compositionResult {
+    margin-top: 25px;
+}
+
+.composition-card {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.composition-card h3 {
+    color: #0f766e;
+}
+
+.composition-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+.composition-card th {
+    background: #2563eb;
+    color: white;
+    padding: 10px;
+}
+
+.composition-card td {
+    padding: 9px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+}
+
+.composition-card tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+
+/* =====================================================
+   PDB FASTA
+   ===================================================== */
+
+#pdbResult pre {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+
+/* =====================================================
+   SELECT
+   ===================================================== */
+
+select {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   LINKS
+   ===================================================== */
+
+a {
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    main {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .main-nav {
+        flex-direction: column;
+    }
+
+    .nav-button {
+        width: 100%;
+    }
+
+    .analyzer,
+    .results {
+        padding: 18px;
+    }
+
+    textarea {
+        min-height: 120px;
+    }
+
+    .bar {
+        grid-template-columns: 25px 1fr 55px;
+    }
+
+    .composition-card {
+        overflow-x: auto;
+    }
+
+    .composition-card table {
+        min-width: 500px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE SCREENS
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 25px 10px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    button {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .bar {
+        grid-template-columns: 20px 1fr 50px;
+        gap: 6px;
+    }
+
+    .alignment {
+        font-size: 12px;
+    }
+}

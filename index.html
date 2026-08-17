@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BioSeq Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+        <h1>🧬 BioSeq Analyzer</h1>
+        <p>Web-Based DNA Sequence Analysis Tool</p>
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- ================= NAVIGATION ================= -->
+
+        <nav class="main-nav">
+
+            <button
+                type="button"
+                class="nav-button active"
+                onclick="showSection('analyzerSection', this)">
+                🧬 Sequence Analyzer
+            </button>
+
+            <button
+                type="button"
+                class="nav-button"
+                onclick="showSection('alignmentSection', this)">
+                🔗 Alignment
+            </button>
+
+            <button
+                type="button"
+                class="nav-button"
+                onclick="showSection('querySection', this)">
+                🔎 Query Sequence
+            </button>
+
+            <button
+                type="button"
+                class="nav-button"
+                onclick="showSection('pdbSection', this)">
+                🧬 PDB Analyzer
+            </button>
+
+        </nav>
+
+
+        <!-- ================================================= -->
+        <!--              SEQUENCE ANALYZER                    -->
+        <!-- ================================================= -->
+
+        <section
+            id="analyzerSection"
+            class="app-section">
+
+            <div class="analyzer">
+
+                <h2>🧬 DNA Sequence Analyzer</h2>
+
+                <p>
+                    Enter your DNA sequence below:
+                </p>
+
+                <!-- FASTA UPLOAD -->
+
+                <label for="fastaFile">
+                    Upload FASTA File:
+                </label>
+
+                <input
+                    type="file"
+                    id="fastaFile"
+                    accept=".fasta,.fa,.fas,.txt">
+
+                <div id="fastaInfo"></div>
+
+
+                <!-- DNA SEQUENCE -->
+
+                <label for="dnaSequence">
+                    DNA Sequence:
+                </label>
+
+                <textarea
+                    id="dnaSequence"
+                    placeholder="Example: ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG"></textarea>
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button
+                    type="button"
+                    id="analyzeButton">
+                    Analyze Sequence
+                </button>
+
+
+                <!-- DOWNLOAD REPORT -->
+
+                <button
+                    type="button"
+                    id="downloadReportButton">
+                    📄 Download Analysis Report
+                </button>
+
+
+                <!-- DOWNLOAD FASTA -->
+
+                <button
+                    type="button"
+                    id="downloadFastaButton">
+                    🧬 Download FASTA
+                </button>
+
+            </div>
+
+
+            <!-- ================= RESULTS ================= -->
+
+            <section class="results">
+
+                <h2>📊 Analysis Results</h2>
+
+                <div id="result">
+                    Results will appear here.
+                </div>
+
+
+                <!-- NUCLEOTIDE COMPOSITION -->
+
+                <div class="chart-container">
+
+                    <h3>Nucleotide Composition</h3>
+
+
+                    <!-- A -->
+
+                    <div class="bar">
+
+                        <span>A</span>
+
+                        <div
+                            id="barA"
+                            class="bar-fill">
+                        </div>
+
+                        <span id="percentA"></span>
+
+                    </div>
+
+
+                    <!-- T -->
+
+                    <div class="bar">
+
+                        <span>T</span>
+
+                        <div
+                            id="barT"
+                            class="bar-fill">
+                        </div>
+
+                        <span id="percentT"></span>
+
+                    </div>
+
+
+                    <!-- G -->
+
+                    <div class="bar">
+
+                        <span>G</span>
+
+                        <div
+                            id="barG"
+                            class="bar-fill">
+                        </div>
+
+                        <span id="percentG"></span>
+
+                    </div>
+
+
+                    <!-- C -->
+
+                    <div class="bar">
+
+                        <span>C</span>
+
+                        <div
+                            id="barC"
+                            class="bar-fill">
+                        </div>
+
+                        <span id="percentC"></span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!--                 ALIGNMENT                         -->
+        <!-- ================================================= -->
+
+        <section
+            id="alignmentSection"
+            class="app-section"
+            style="display: none;">
+
+            <div class="analyzer">
+
+                <h2>🔗 Pairwise DNA Alignment</h2>
+
+                <p>
+                    Compare two DNA sequences using
+                    global or local alignment.
+                </p>
+
+
+                <!-- SEQUENCE 1 -->
+
+                <label for="sequence1">
+                    Sequence 1:
+                </label>
+
+                <textarea
+                    id="sequence1"
+                    placeholder="Enter first DNA sequence"></textarea>
+
+
+                <!-- SEQUENCE 2 -->
+
+                <label for="sequence2">
+                    Sequence 2:
+                </label>
+
+                <textarea
+                    id="sequence2"
+                    placeholder="Enter second DNA sequence"></textarea>
+
+
+                <!-- GLOBAL ALIGNMENT -->
+
+                <button
+                    type="button"
+                    id="alignButton">
+                    Global Alignment
+                </button>
+
+
+                <!-- LOCAL ALIGNMENT -->
+
+                <button
+                    type="button"
+                    id="localAlignButton">
+                    Local Alignment
+                </button>
+
+            </div>
+
+
+            <!-- GLOBAL ALIGNMENT RESULT -->
+
+            <div class="results">
+
+                <h2>Global Alignment Result</h2>
+
+                <div id="alignmentResult">
+                    Alignment results will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- LOCAL ALIGNMENT RESULT -->
+
+            <div class="results">
+
+                <h2>Local Alignment Result</h2>
+
+                <div id="localAlignmentResult">
+                    Local alignment results will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!--                QUERY SEQUENCE                     -->
+        <!-- ================================================= -->
+
+        <section
+            id="querySection"
+            class="app-section"
+            style="display: none;">
+
+            <div class="analyzer">
+
+                <h2>🔎 Sequence Database Search</h2>
+
+                <p>
+                    Enter a query DNA sequence to search
+                    the NCBI nucleotide database using BLASTN.
+                </p>
+
+
+                <!-- QUERY SEQUENCE -->
+
+                <label for="searchSequence">
+                    Query DNA Sequence:
+                </label>
+
+                <textarea
+                    id="searchSequence"
+                    placeholder="Enter DNA sequence to search"></textarea>
+
+
+                <!-- SEARCH -->
+
+                <button
+                    type="button"
+                    id="searchButton">
+                    Search Database
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH RESULTS -->
+
+            <div class="results">
+
+                <h2>🔎 Search Results</h2>
+
+                <div id="searchResult">
+                    Search results will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!--                  PDB ANALYZER                     -->
+        <!-- ================================================= -->
+
+        <section
+            id="pdbSection"
+            class="app-section"
+            style="display: none;">
+
+            <div class="analyzer">
+
+                <h2>🧬 PDB Protein Sequence Analyzer</h2>
+
+                <p>
+                    Enter a PDB ID or upload a PDB structure
+                    to extract protein sequences.
+                </p>
+
+
+                <!-- PDB ID -->
+
+                <label for="pdbId">
+                    PDB ID:
+                </label>
+
+                <input
+                    type="text"
+                    id="pdbId"
+                    placeholder="Example: 1CRN"
+                    maxlength="4">
+
+
+                <button
+                    type="button"
+                    id="downloadPdbButton">
+                    Download &amp; Extract PDB
+                </button>
+
+
+                <p id="pdbDownloadStatus"></p>
+
+
+                <hr>
+
+
+                <!-- PDB FILE -->
+
+                <h3>Or Upload PDB File</h3>
+
+                <input
+                    type="file"
+                    id="pdbFile"
+                    accept=".pdb,.ent">
+
+
+                <button
+                    type="button"
+                    id="extractPdbButton">
+                    Extract Protein FASTA
+                </button>
+
+            </div>
+
+
+            <!-- PDB INFORMATION -->
+
+            <div class="results">
+
+                <h2>📋 PDB Information</h2>
+
+                <div id="pdbInfo">
+                    PDB structure information will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- PDB RESULT -->
+
+            <div class="results">
+
+                <h2>🧬 Protein FASTA</h2>
+
+                <div id="pdbResult">
+                    Upload a PDB file or enter a PDB ID.
+                </div>
+
+                <div id="chainSelection"></div>
+
+                <div id="compositionResult"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
