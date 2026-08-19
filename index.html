@@ -12,7 +12,7 @@
 
 <body>
 
-    <!-- ================= HEADER ================= -->
+    
 
     <header>
         <h1>🧬 BioSeq Analyzer</h1>
@@ -20,11 +20,11 @@
     </header>
 
 
-    <!-- ================= MAIN ================= -->
+    
 
     <main>
 
-        <!-- ================= NAVIGATION ================= -->
+       
 
         <nav class="main-nav">
 
@@ -59,10 +59,7 @@
         </nav>
 
 
-        <!-- ================================================= -->
-        <!--              SEQUENCE ANALYZER                    -->
-        <!-- ================================================= -->
-
+        
         <section
             id="analyzerSection"
             class="app-section">
@@ -75,7 +72,7 @@
                     Enter your DNA sequence below:
                 </p>
 
-                <!-- FASTA UPLOAD -->
+              
 
                 <label for="fastaFile">
                     Upload FASTA File:
@@ -89,7 +86,7 @@
                 <div id="fastaInfo"></div>
 
 
-                <!-- DNA SEQUENCE -->
+               
 
                 <label for="dnaSequence">
                     DNA Sequence:
@@ -100,7 +97,7 @@
                     placeholder="Example: ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG"></textarea>
 
 
-                <!-- ANALYZE BUTTON -->
+                
 
                 <button
                     type="button"
@@ -109,7 +106,7 @@
                 </button>
 
 
-                <!-- DOWNLOAD REPORT -->
+                
 
                 <button
                     type="button"
@@ -118,7 +115,7 @@
                 </button>
 
 
-                <!-- DOWNLOAD FASTA -->
+                
 
                 <button
                     type="button"
@@ -129,8 +126,7 @@
             </div>
 
 
-            <!-- ================= RESULTS ================= -->
-
+            
             <section class="results">
 
                 <h2>📊 Analysis Results</h2>
@@ -140,14 +136,13 @@
                 </div>
 
 
-                <!-- NUCLEOTIDE COMPOSITION -->
-
+                
                 <div class="chart-container">
 
                     <h3>Nucleotide Composition</h3>
 
 
-                    <!-- A -->
+                   
 
                     <div class="bar">
 
@@ -163,7 +158,7 @@
                     </div>
 
 
-                    <!-- T -->
+                   
 
                     <div class="bar">
 
@@ -179,7 +174,7 @@
                     </div>
 
 
-                    <!-- G -->
+                  
 
                     <div class="bar">
 
@@ -195,7 +190,7 @@
                     </div>
 
 
-                    <!-- C -->
+                  
 
                     <div class="bar">
 
@@ -218,10 +213,7 @@
 
 
 
-        <!-- ================================================= -->
-        <!--                 ALIGNMENT                         -->
-        <!-- ================================================= -->
-
+       
         <section
             id="alignmentSection"
             class="app-section"
@@ -237,7 +229,7 @@
                 </p>
 
 
-                <!-- SEQUENCE 1 -->
+               
 
                 <label for="sequence1">
                     Sequence 1:
@@ -248,7 +240,7 @@
                     placeholder="Enter first DNA sequence"></textarea>
 
 
-                <!-- SEQUENCE 2 -->
+                
 
                 <label for="sequence2">
                     Sequence 2:
@@ -259,8 +251,7 @@
                     placeholder="Enter second DNA sequence"></textarea>
 
 
-                <!-- GLOBAL ALIGNMENT -->
-
+               
                 <button
                     type="button"
                     id="alignButton">
@@ -268,7 +259,7 @@
                 </button>
 
 
-                <!-- LOCAL ALIGNMENT -->
+                
 
                 <button
                     type="button"
@@ -279,7 +270,7 @@
             </div>
 
 
-            <!-- GLOBAL ALIGNMENT RESULT -->
+
 
             <div class="results">
 
@@ -292,7 +283,7 @@
             </div>
 
 
-            <!-- LOCAL ALIGNMENT RESULT -->
+           
 
             <div class="results">
 
@@ -308,9 +299,7 @@
 
 
 
-        <!-- ================================================= -->
-        <!--                QUERY SEQUENCE                     -->
-        <!-- ================================================= -->
+        
 
         <section
             id="querySection"
@@ -327,7 +316,7 @@
                 </p>
 
 
-                <!-- QUERY SEQUENCE -->
+                
 
                 <label for="searchSequence">
                     Query DNA Sequence:
@@ -338,7 +327,7 @@
                     placeholder="Enter DNA sequence to search"></textarea>
 
 
-                <!-- SEARCH -->
+               
 
                 <button
                     type="button"
@@ -349,7 +338,7 @@
             </div>
 
 
-            <!-- SEARCH RESULTS -->
+         
 
             <div class="results">
 
@@ -365,9 +354,7 @@
 
 
 
-        <!-- ================================================= -->
-        <!--                  PDB ANALYZER                     -->
-        <!-- ================================================= -->
+       
 
         <section
             id="pdbSection"
@@ -384,7 +371,7 @@
                 </p>
 
 
-                <!-- PDB ID -->
+                
 
                 <label for="pdbId">
                     PDB ID:
@@ -410,7 +397,7 @@
                 <hr>
 
 
-                <!-- PDB FILE -->
+               
 
                 <h3>Or Upload PDB File</h3>
 
@@ -429,8 +416,7 @@
             </div>
 
 
-            <!-- PDB INFORMATION -->
-
+            
             <div class="results">
 
                 <h2>📋 PDB Information</h2>
@@ -441,8 +427,6 @@
 
             </div>
 
-
-            <!-- PDB RESULT -->
 
             <div class="results">
 
@@ -463,8 +447,7 @@
     </main>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
-
+    
     <script src="script.js"></script>
 
 </body>
